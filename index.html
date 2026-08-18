@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lembaran Kerja 1 — Sayur-sayuran dan Buah-buahan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #EAF1E1;
+    --paper: #FFFDF7;
+    --ink: #263521;
+    --ink-soft: #55624C;
+    --sayur: #3F7D45;
+    --sayur-soft: #DCEBD9;
+    --buah: #D9642C;
+    --buah-soft: #FBE3D1;
+    --gold: #E8A93A;
+    --good: #2F9E44;
+    --good-bg: #E5F6E8;
+    --bad: #C7402B;
+    --bad-bg: #FCE7E2;
+    --line: #D8CFB8;
+    --shadow: 0 6px 18px rgba(38,53,33,0.10);
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:
+      radial-gradient(circle at 10% 5%, rgba(63,125,69,0.07), transparent 40%),
+      radial-gradient(circle at 90% 15%, rgba(217,100,44,0.07), transparent 40%),
+      var(--bg);
+    font-family:'Noto Sans Thai','Baloo 2',sans-serif;
+    color:var(--ink);
+    padding: 0 0 60px;
+  }
+  h1,h2,h3,.display{ font-family:'Baloo 2','Noto Sans Thai',sans-serif; }
+
+  /* ---------- Bunting (market flags) ---------- */
+  .bunting{
+    display:flex; justify-content:center; gap:0; overflow:hidden;
+    padding-top:14px; user-select:none;
+  }
+  .flag{
+    width:56px; height:64px;
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    display:flex; align-items:flex-start; justify-content:center;
+    padding-top:8px; font-size:20px;
+    transform-origin: top center;
+    animation: sway 3.4s ease-in-out infinite;
+    margin: 0 -2px;
+  }
+  .flag:nth-child(odd){ background: var(--sayur); animation-delay:.15s;}
+  .flag:nth-child(3n){ background: var(--buah); }
+  .flag:nth-child(4n){ background: var(--gold); animation-delay:.4s;}
+  @keyframes sway{
+    0%,100%{ transform: rotate(-3deg);}
+    50%{ transform: rotate(3deg);}
+  }
+  @media (prefers-reduced-motion: reduce){ .flag{ animation:none; } }
+
+  /* ---------- Header ---------- */
+  header{
+    max-width: 860px; margin: 0 auto; padding: 8px 24px 22px;
+    text-align:center;
+  }
+  .eyebrow{
+    display:inline-block; font-size:13px; font-weight:700; letter-spacing:.08em;
+    color:var(--sayur); background:var(--sayur-soft); padding:4px 14px; border-radius:999px;
+    margin-bottom:12px;
+  }
+  h1{ font-size: clamp(28px,5vw,42px); margin:0 0 6px; font-weight:800; line-height:1.15;}
+  h1 .accent{ color:var(--buah); }
+  .subtitle{ color:var(--ink-soft); font-size:16px; margin:0 auto; max-width:520px; line-height:1.6;}
+
+  /* ---------- Student info ---------- */
+  .info-card{
+    max-width:860px; margin: 22px auto 0; background:var(--paper);
+    border:1.5px dashed var(--line); border-radius:16px; padding:16px 22px;
+    display:grid; grid-template-columns: repeat(3,1fr); gap:14px;
+    box-shadow: var(--shadow);
+  }
+  .info-field label{ display:block; font-size:12px; font-weight:700; color:var(--ink-soft); margin-bottom:4px; letter-spacing:.03em;}
+  .info-field input{
+    width:100%; border:none; border-bottom:2px solid var(--line); background:transparent;
+    font-family:inherit; font-size:15px; padding:4px 2px; color:var(--ink);
+  }
+  .info-field input:focus{ outline:none; border-color:var(--sayur); }
+  @media (max-width:600px){ .info-card{ grid-template-columns:1fr; } }
+
+  /* ---------- Score bar (sticky) ---------- */
+  .scorebar{
+    position: sticky; top:0; z-index:20;
+    background: rgba(234,241,225,0.92); backdrop-filter: blur(6px);
+    border-bottom:1.5px solid var(--line);
+    padding:10px 20px; margin-top:26px;
+  }
+  .scorebar-inner{
+    max-width:860px; margin:0 auto; display:flex; align-items:center; gap:14px;
+  }
+  .scorebar-label{ font-weight:700; font-size:14px; white-space:nowrap;}
+  .track{
+    flex:1; height:12px; background:#DCE6CF; border-radius:999px; overflow:hidden;
+    border:1px solid var(--line);
+  }
+  .fill{
+    height:100%; width:0%; border-radius:999px;
+    background: linear-gradient(90deg, var(--sayur), var(--gold), var(--buah));
+    transition: width .5s ease;
+  }
+  .score-num{ font-weight:800; font-size:15px; min-width:56px; text-align:right;}
+
+  /* ---------- Word bank ---------- */
+  .wordbank-wrap{ max-width:860px; margin: 26px auto 0; padding: 0 22px;}
+  .wordbank-title{ font-weight:700; font-size:15px; margin-bottom:10px; color:var(--ink-soft);}
+  .wordbank{ display:flex; flex-wrap:wrap; gap:12px; }
+  .tag{
+    background:var(--paper); border:1.5px dashed var(--line); border-radius:10px;
+    padding:7px 14px 7px 12px; font-weight:600; font-size:14.5px; position:relative;
+    box-shadow: var(--shadow); transition: transform .2s, opacity .2s, background .2s, border-color .2s;
+  }
+  .tag:nth-child(odd){ transform: rotate(-1.5deg); }
+  .tag:nth-child(even){ transform: rotate(1.4deg); }
+  .tag::before{
+    content:''; position:absolute; top:-5px; left:10px; width:8px; height:8px;
+    border-radius:50%; background:var(--paper); border:1.5px solid var(--line);
+  }
+  .tag.used{
+    background:var(--sayur-soft); border-color:var(--sayur); color:var(--sayur);
+    opacity:.75; transform: rotate(0deg) scale(0.97);
+  }
+  .tag.used::after{ content:' ✓'; }
+
+  /* ---------- Questions ---------- */
+  .questions{ max-width:860px; margin: 30px auto 0; padding: 0 22px; display:flex; flex-direction:column; gap:16px;}
+  .qcard{
+    background:var(--paper); border:1px solid var(--line); border-radius:18px;
+    padding:18px 20px 16px; box-shadow: var(--shadow); position:relative;
+    transition: border-color .25s, box-shadow .25s;
+  }
+  .qcard.correct{ border-color: var(--good); box-shadow: 0 6px 18px rgba(47,158,68,0.15); }
+  .qcard.wrong{ border-color: var(--bad); box-shadow: 0 6px 18px rgba(199,64,43,0.15); }
+  .qrow{ display:flex; gap:14px; align-items:flex-start; }
+  .qnum{
+    flex:0 0 auto; width:32px; height:32px; border-radius:50%;
+    background: var(--ink); color:var(--paper); font-weight:800; font-size:14px;
+    display:flex; align-items:center; justify-content:center; margin-top:2px;
+  }
+  .qcard.correct .qnum{ background:var(--good); }
+  .qcard.wrong .qnum{ background:var(--bad); }
+  .qtext{ flex:1; font-size:16.5px; line-height:1.7; }
+  .blank-select{
+    display:inline-block; margin:0 3px; font-family:inherit; font-size:15.5px; font-weight:700;
+    color:var(--ink); background:var(--sayur-soft); border:none; border-bottom:3px solid var(--sayur);
+    border-radius:8px 8px 0 0; padding:3px 10px; appearance:none; -webkit-appearance:none;
+    cursor:pointer; min-width:140px;
+  }
+  .blank-select:focus{ outline:2px solid var(--gold); outline-offset:1px; }
+  .qcard.correct .blank-select{ border-bottom-color: var(--good); background:var(--good-bg);}
+  .qcard.wrong .blank-select{ border-bottom-color: var(--bad); background:var(--bad-bg);}
+
+  .qtools{ display:flex; gap:8px; margin-top:10px; padding-left:46px; flex-wrap:wrap;}
+  .btn-hint{
+    font-family:inherit; font-size:13px; font-weight:700; color:var(--buah);
+    background:var(--buah-soft); border:1px solid transparent; border-radius:999px;
+    padding:5px 13px; cursor:pointer; transition: background .2s;
+  }
+  .btn-hint:hover{ background:#F5CBA8; }
+
+  .hint-box{
+    margin: 10px 0 0 46px; padding:10px 14px; background:#FFF6E6; border:1px dashed var(--gold);
+    border-radius:10px; font-size:13.5px; color:#7A5A16; line-height:1.6; display:none;
+  }
+  .hint-box.show{ display:block; }
+  .hint-box b{ color:#8A5A00; }
+
+  .feedback{
+    margin: 12px 0 0 46px; padding:11px 15px; border-radius:12px; font-size:14px; line-height:1.65;
+    display:none;
+  }
+  .feedback.show{ display:block; }
+  .feedback.good{ background:var(--good-bg); color:#1E6B2E; border:1px solid #B6E3C0; }
+  .feedback.bad{ background:var(--bad-bg); color:#9C2D1B; border:1px solid #F0BBAE; }
+  .feedback .th{ display:block; margin-top:2px; }
+
+  /* ---------- Summary ---------- */
+  .summary{
+    max-width:860px; margin: 32px auto 0; padding: 24px 26px; text-align:center;
+    background: linear-gradient(135deg, var(--sayur-soft), var(--buah-soft));
+    border-radius:20px; border:1.5px solid var(--line);
+  }
+  .summary h3{ margin:0 0 6px; font-size:22px; }
+  .summary p{ margin:0; color:var(--ink-soft); font-size:14.5px; }
+  .btn-reset{
+    margin-top:14px; font-family:inherit; font-weight:700; font-size:14px;
+    background:var(--ink); color:var(--paper); border:none; border-radius:999px;
+    padding:9px 20px; cursor:pointer;
+  }
+  .btn-reset:hover{ opacity:.88; }
+
+  footer{ text-align:center; color:var(--ink-soft); font-size:12.5px; margin-top:26px; padding:0 20px;}
+</style>
+</head>
+<body>
+
+<div class="bunting" id="bunting"></div>
+
+<header>
+  <span class="eyebrow">LEMBARAN KERJA 1 · INTERAKTIF</span>
+  <h1>Sayur-sayuran <span class="accent">&</span> Buah-buahan</h1>
+  <p class="subtitle">แบบฝึกหัดคำศัพท์ภาษามลายู หมวดผักและผลไม้ — เลือกคำที่ถูกต้องจากกล่องคำศัพท์เพื่อเติมในช่องว่าง</p>
+</header>
+
+<div class="info-card">
+  <div class="info-field"><label>NAMA</label><input type="text" placeholder="Tulis nama..."></div>
+  <div class="info-field"><label>KELAS</label><input type="text" placeholder="Tulis kelas..."></div>
+  <div class="info-field"><label>TARIKH</label><input type="text" placeholder="Tulis tarikh..."></div>
+</div>
+
+<div class="scorebar">
+  <div class="scorebar-inner">
+    <span class="scorebar-label">🧺 Markah</span>
+    <div class="track"><div class="fill" id="fill"></div></div>
+    <span class="score-num" id="scoreNum">0 / 10</span>
+  </div>
+</div>
+
+<div class="wordbank-wrap">
+  <div class="wordbank-title">Pilih perkataan (คลังคำศัพท์):</div>
+  <div class="wordbank" id="wordbank"></div>
+</div>
+
+<div class="questions" id="questions"></div>
+
+<div class="summary" id="summary">
+  <h3 id="summaryTitle">Mulakan menjawab! 🌱</h3>
+  <p id="summaryText">Jawab semua 10 soalan untuk lihat markah akhir anda.</p>
+  <button class="btn-reset" id="resetBtn">Mula Semula (เริ่มใหม่)</button>
+</div>
+
+<footer>Dibina daripada Lembaran Kerja 1 — Sayur-sayuran dan Buah-buahan</footer>
+
+<script>
+const wordInfo = {
+  "tomato":       { th: "มะเขือเทศ", cat: "sayur" },
+  "lobak merah":  { th: "แครอท",     cat: "sayur" },
+  "timun":        { th: "แตงกวา",    cat: "sayur" },
+  "bayam":        { th: "ผักโขม",    cat: "sayur" },
+  "kentang":      { th: "มันฝรั่ง",   cat: "sayur" },
+  "epal":         { th: "แอปเปิล",   cat: "buah"  },
+  "pisang":       { th: "กล้วย",     cat: "buah"  },
+  "mangga":       { th: "มะม่วง",    cat: "buah"  },
+  "tembikai":     { th: "แตงโม",     cat: "buah"  },
+  "oren":         { th: "ส้ม",       cat: "buah"  },
+};
+const catLabel = c => c === "sayur" ? "sayur-sayuran (ผัก)" : "buah-buahan (ผลไม้)";
+const wordList = Object.keys(wordInfo);
+const flagIcons = ["🍅","🥕","🥒","🍏","🍌","🍉","🍊","🥦","🥔","🍈"];
+
+const questions = [
+  { before:"Saya makan", after:"yang berwarna merah.", answer:"tomato",
+    hintMY:"Warnanya merah dan selalu ada dalam sup atau salad.",
+    hintTH:"สีแดง มักอยู่ในซุปหรือสลัด" },
+  { before:"Ibu memasak", after:"sebagai sayur.", answer:"lobak merah",
+    hintMY:"Ubi berwarna jingga ini dipotong bulat untuk masakan.",
+    hintTH:"หัวสีส้ม มักหั่นเป็นแว่นใส่ในอาหาร" },
+  { before:"Adik suka makan", after:"yang panjang dan hijau.", answer:"timun",
+    hintMY:"Sedap dimakan mentah, banyak airnya, sering ada dalam salad.",
+    hintTH:"กินสดได้ มีน้ำเยอะ มักอยู่ในสลัด" },
+  { before:"Kakak suka makan", after:"yang berwarna hijau.", answer:"bayam",
+    hintMY:"Daunnya hijau dan kaya dengan zat besi.",
+    hintTH:"ใบสีเขียว อุดมด้วยธาตุเหล็ก" },
+  { before:"Ayah membeli", after:"untuk dimasak.", answer:"kentang",
+    hintMY:"Ubi ini boleh digoreng, direbus atau dibuat lecek.",
+    hintTH:"หัวมันชนิดนี้ทอด ต้ม หรือบดได้" },
+  { before:"Saya suka makan", after:"yang berwarna merah atau hijau.", answer:"epal",
+    hintMY:"Buah ini renyah, ada jenis merah dan jenis hijau.",
+    hintTH:"ผลไม้กรอบ มีทั้งพันธุ์สีแดงและสีเขียว" },
+  { before:"Ali makan", after:"pada waktu pagi.", answer:"pisang",
+    hintMY:"Buahnya melengkung dan sesuai untuk sarapan.",
+    hintTH:"ผลไม้รูปโค้ง เหมาะกินตอนเช้า" },
+  { before:"Siti suka makan", after:"yang manis.", answer:"mangga",
+    hintMY:"Buah ini berwarna kuning-jingga apabila masak dan sangat manis.",
+    hintTH:"ผลไม้สีเหลืองส้มเมื่อสุก รสหวานมาก" },
+  { before:"Kami makan", after:"pada waktu tengah hari kerana rasanya manis dan berair.", answer:"tembikai",
+    hintMY:"Buah ini besar, isinya merah dan sangat berair.",
+    hintTH:"ผลไม้ลูกใหญ่ เนื้อในสีแดง มีน้ำเยอะมาก" },
+  { before:"Amin minum jus", after:".", answer:"oren",
+    hintMY:"Kulitnya jingga, biasa diperah untuk minuman segar.",
+    hintTH:"เปลือกสีส้ม มักคั้นเป็นน้ำผลไม้" },
+];
+
+let state = questions.map(()=> null); // null | true | false
+
+function buildBunting(){
+  const el = document.getElementById('bunting');
+  el.innerHTML = flagIcons.map(i=>`<div class="flag">${i}</div>`).join('');
+}
+
+function buildWordbank(){
+  const el = document.getElementById('wordbank');
+  el.innerHTML = wordList.map(w=>`<span class="tag" data-word="${w}" id="tag-${slug(w)}">${w}</span>`).join('');
+}
+function slug(w){ return w.replace(/\s+/g,'-'); }
+
+function buildQuestions(){
+  const el = document.getElementById('questions');
+  el.innerHTML = questions.map((q,i)=>{
+    const options = ['<option value="">— pilih —</option>']
+      .concat(wordList.map(w=>`<option value="${w}">${w}</option>`)).join('');
+    return `
+    <div class="qcard" id="qcard-${i}">
+      <div class="qrow">
+        <div class="qnum">${i+1}</div>
+        <div class="qtext">
+          ${q.before}
+          <select class="blank-select" id="sel-${i}" onchange="checkAnswer(${i})">${options}</select>
+          ${q.after}
+        </div>
+      </div>
+      <div class="qtools">
+        <button class="btn-hint" onclick="toggleHint(${i})">💡 Petunjuk / คำใบ้</button>
+      </div>
+      <div class="hint-box" id="hint-${i}">
+        <b>Petunjuk:</b> ${q.hintMY}<br>
+        <span class="th">💬 ${q.hintTH}</span>
+      </div>
+      <div class="feedback" id="fb-${i}"></div>
+    </div>`;
+  }).join('');
+}
+
+function toggleHint(i){
+  document.getElementById(`hint-${i}`).classList.toggle('show');
+}
+
+function checkAnswer(i){
+  const sel = document.getElementById(`sel-${i}`);
+  const chosen = sel.value;
+  const card = document.getElementById(`qcard-${i}`);
+  const fb = document.getElementById(`fb-${i}`);
+  const q = questions[i];
+
+  card.classList.remove('correct','wrong');
+  fb.classList.remove('show','good','bad');
+
+  if(!chosen){
+    state[i] = null;
+    updateScore();
+    updateWordbank();
+    return;
+  }
+
+  const info = wordInfo[chosen];
+  const correctInfo = wordInfo[q.answer];
+  const isCorrect = chosen === q.answer;
+  state[i] = isCorrect;
+
+  if(isCorrect){
+    card.classList.add('correct');
+    fb.classList.add('show','good');
+    fb.innerHTML = `🟢 <b>Betul!</b> "${chosen}" ialah ${catLabel(info.cat)}, bermaksud "${info.th}".
+      <span class="th">เยี่ยมมาก! ${chosen} เป็น${catLabel(info.cat)} หมายถึง "${info.th}" ในภาษาไทย</span>`;
+  } else {
+    card.classList.add('wrong');
+    fb.classList.add('show','bad');
+    fb.innerHTML = `🔴 <b>Belum tepat!</b> "${chosen}" ialah ${catLabel(info.cat)}, bermaksud "${info.th}".
+      Jawapan yang betul ialah <b>${q.answer}</b> = "${correctInfo.th}" (${catLabel(correctInfo.cat)}).
+      <span class="th">ยังไม่ถูกนะ! ${chosen} เป็น${catLabel(info.cat)} หมายถึง "${info.th}" ส่วนคำตอบที่ถูกต้องคือ ${q.answer} = "${correctInfo.th}" ซึ่งเป็น${catLabel(correctInfo.cat)}</span>`;
+  }
+
+  updateScore();
+  updateWordbank();
+}
+
+function updateWordbank(){
+  wordList.forEach(w=>{
+    const isCorrectlyUsed = questions.some((q,i)=> q.answer === w && state[i] === true);
+    document.getElementById(`tag-${slug(w)}`).classList.toggle('used', isCorrectlyUsed);
+  });
+}
+
+function updateScore(){
+  const correctCount = state.filter(s=>s===true).length;
+  const answeredCount = state.filter(s=>s!==null).length;
+  document.getElementById('scoreNum').textContent = `${correctCount} / 10`;
+  document.getElementById('fill').style.width = (correctCount/10*100)+'%';
+
+  const title = document.getElementById('summaryTitle');
+  const text = document.getElementById('summaryText');
+  if(answeredCount === 0){
+    title.textContent = 'Mulakan menjawab! 🌱';
+    text.textContent = 'Jawab semua 10 soalan untuk lihat markah akhir anda.';
+  } else if(answeredCount < 10){
+    title.textContent = `Teruskan! Anda sudah jawab ${answeredCount} daripada 10 soalan.`;
+    text.textContent = `Betul setakat ini: ${correctCount}. Jangan lupa gunakan butang 💡 Petunjuk jika perlu bantuan.`;
+  } else if(correctCount === 10){
+    title.textContent = '🎉 Syabas! Markah penuh 10/10!';
+    text.textContent = 'เก่งมาก! คุณตอบถูกทุกข้อเลย — เชี่ยวชาญคำศัพท์ผักและผลไม้ภาษามลายูแล้ว!';
+  } else {
+    title.textContent = `Selesai! Markah anda: ${correctCount} / 10`;
+    text.textContent = 'Semak semula soalan yang berwarna merah, atau tekan Mula Semula untuk cuba lagi.';
+  }
+}
+
+document.getElementById('resetBtn').addEventListener('click', ()=>{
+  state = questions.map(()=> null);
+  buildQuestions();
+  updateScore();
+  updateWordbank();
+});
+
+buildBunting();
+buildWordbank();
+buildQuestions();
+updateScore();
+</script>
+
+</body>
+</html>
